@@ -73,7 +73,7 @@ Once the domain is verified, it is where a page's canonical address and the site
 
 ## What a visitor sees
 
-A visitor reads as a guest of the documents served to them. A link in a published document to a document they may not read keeps its words and loses its address, on the page and in its markdown alike (at its `.md` address, to a request for `text/markdown`, and through the site's MCP server and WebMCP tools), and the other links point at the published pages; images are served from the documents that show them; a query block lists the published documents it finds; an embedded `![[image.png]]` shows the image. Comments, history and properties are never shown. A change shows on the next visit, and visitors are limited per address, since they have no credential.
+A visitor reads as a guest of the documents served to them. A link in a published document to a document they may not read keeps its words and loses its address, and the other links point at the published pages. That holds for the page and for its markdown alike: at its `.md` address, to a request for `text/markdown`, and through the site's MCP server and WebMCP tools. Images are served from the documents that show them; a query block lists the published documents it finds; an embedded `![[image.png]]` shows the image. Comments, history and properties are never shown. A change shows on the next visit, and visitors are limited per address, since they have no credential.
 
 ## Search results and link previews
 
@@ -143,7 +143,7 @@ A published site is for machines as much as for readers, and an agent reads it w
 - **llms.txt**: under the project's base (`/<project>/p/llms.txt` on the subdomain, `/<project>/llms.txt` on a custom domain), listing every listed page by the address of its markdown and naming the site's MCP server.
 - **Search**: the search box in the site's header calls `/api/public/search?org=<org>&project=<project>&q=<words>`, which answers JSON to an agent too. It covers the listed pages, by words; a visitor's search never uses embeddings.
 - **WebMCP**: a browser that offers WebMCP gets three read-only tools on every page, for its own agent: `notdocs_site_pages`, `notdocs_site_page` and `notdocs_site_search`.
-- **MCP server**: every published project is an MCP server any agent connects to without signing in, at `/api/public/mcp/<org>/<project>` on the organization's subdomain, on its custom domain or on notdocs.dev. Its three read-only tools are the same as WebMCP's: `site_pages` lists the listed pages, `site_page` returns one as markdown by its address (or a document shared by link by its id), and `site_search` searches the listed pages by words. Requests are limited per address, as a visitor's are, and a project with nothing listed has no server.
+- **MCP server**: every published project is an MCP server any agent connects to without signing in, at `/api/public/mcp/<org>/<project>` on the organization's subdomain, on its custom domain or on notdocs.dev. It offers WebMCP's three read-only tools under shorter names: `site_pages` lists the listed pages, `site_page` returns one as markdown by its address (or a document shared by link by its id), and `site_search` searches the listed pages by words. Requests are limited per address, as a visitor's are, and a project with nothing listed has no server.
 
 ```sh
 claude mcp add --transport http handbook https://acme.notdocs.dev/api/public/mcp/acme/handbook
