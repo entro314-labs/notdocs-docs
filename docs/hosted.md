@@ -4,7 +4,7 @@ type: page
 title: Hosted
 description: "Sign in, install the GitHub App, pick a repository, and every save is a commit."
 order: 1
-updated: 2026-09-16
+updated: 2026-12-08
 ---
 
 ## Set up
@@ -39,7 +39,7 @@ An organization is on Free, Pro, Team or Enterprise; the [pricing page](https://
 
 ## Agents on a hosted workspace
 
-Create a project token in settings or with the CLI, then connect over streamable HTTP or link a checkout. The [agents page](https://notdocs.dev/agents) has the commands for Claude Code and Cursor.
+Create a project token in settings or with the CLI, then connect over streamable HTTP or link a checkout. The [agents page](https://notdocs.dev/agents) has the commands for Claude Code and Cursor. A published site needs neither: any agent reads it, and connects to its MCP server, without a credential, as [Publishing](publishing.md#for-agents) describes.
 
 ```sh title="From a checkout"
 notdocs link --url https://acme.notdocs.dev --project handbook

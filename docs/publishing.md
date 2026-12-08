@@ -2,9 +2,9 @@
 id: 01M4WNEPZJVB3XX3SGM4VYPCBV
 type: page
 title: Publishing
-description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain of your own, and the markdown, llms.txt and search a site serves to agents."
+description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain of your own, and the markdown, llms.txt, search and MCP server a site serves to agents."
 order: 17
-updated: 2026-11-04
+updated: 2026-12-08
 ---
 
 ## Three levels
@@ -104,11 +104,16 @@ The description stands in for a home page without one and fills the site's `llms
 A published site is for machines as much as for readers, and an agent reads it without a credential, seeing exactly what a visitor sees:
 
 - **Markdown**: every page is also the file it is, frontmatter included. Add `.md` to its address (`index.md` for the home, `<id>.md` for a document shared by link), or send an `Accept` header that prefers `text/markdown`. Each page links to its markdown, and its head names it as an alternate.
-- **llms.txt**: under the project's base (`/<project>/p/llms.txt` on the subdomain, `/<project>/llms.txt` on a custom domain), listing every listed page by the address of its markdown.
+- **llms.txt**: under the project's base (`/<project>/p/llms.txt` on the subdomain, `/<project>/llms.txt` on a custom domain), listing every listed page by the address of its markdown and naming the site's MCP server.
 - **Search**: the search box in the site's header calls `/api/public/search?org=<org>&project=<project>&q=<words>`, which answers JSON to an agent too. It covers the listed pages, by words; a visitor's search never uses embeddings.
 - **WebMCP**: a browser that offers WebMCP gets three read-only tools on every page, for its own agent: `notdocs_site_pages`, `notdocs_site_page` and `notdocs_site_search`.
+- **MCP server**: every published project is an MCP server any agent connects to without signing in, at `/api/public/mcp/<org>/<project>` on the organization's subdomain, on its custom domain or on notdocs.dev. Its three read-only tools are the same as WebMCP's: `site_pages` lists the listed pages, `site_page` returns one as markdown by its address (or a document shared by link by its id), and `site_search` searches the listed pages by words. Requests are limited per address, as a visitor's are, and a project with nothing listed has no server.
 
-A document shared by link is served at `<id>.md` to whoever holds the id, and never listed or found. Writing needs a token or a connected app, as on the [agents page](https://notdocs.dev/agents).
+```sh
+claude mcp add --transport http handbook https://acme.notdocs.dev/api/public/mcp/acme/handbook
+```
+
+A document shared by link is served at `<id>.md`, and by `site_page`, to whoever holds the id, and never listed or found. Writing needs a token or a connected app, as on the [agents page](https://notdocs.dev/agents).
 
 ## Plans
 
