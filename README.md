@@ -26,4 +26,4 @@ notdocs links              # links that reach nothing
 
 ## Publishing
 
-The hosted organization connects this repository as a project; every push to `main` is served on the next visit. The site is at `https://<org>.notdocs.dev/<project>/p`, each page at `/<project>/p/<page>`, and its markdown at the same address with `.md`. See `docs/publishing.md` for how visibility and addresses work.
+The hosted organization connects this repository as a project; every push to `main` is served on the next visit. The site is at `https://notdocs.dev/docs`, each page at `/docs/<page>`, and its markdown at the same address with `.md`; the project's address on its organization's subdomain redirects there. See `docs/publishing.md` for how visibility and addresses work.

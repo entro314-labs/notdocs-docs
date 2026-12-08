@@ -4,7 +4,7 @@ type: page
 title: Business documents
 description: "Letters, proposals, invoices, contracts, memos, reports, terms, privacy policies, NDAs, DPAs and SLAs as MDD, exported to PDF and Word."
 order: 19
-updated: 2026-11-05
+updated: 2026-12-08
 ---
 
 ## Documents that leave the repository
@@ -42,7 +42,7 @@ Founder
 :::
 ```
 
-A file the MDD tools wrote carries `document-type` and no `type`. The first time notdocs sees it, it adds the `type` that `document-type` names (`business-letter` a letter, `terms-of-service` terms, `privacy-policy` privacy, the others their own name) and changes nothing else in the file. MDD has no DPA or SLA, so those carry its generic `agreement` and `service-agreement`; a file with one of those and no `type`, or with any other `document-type`, is a page.
+A file the MDD tools wrote carries `document-type` and no `type`. The first time notdocs sees it, it adds the `type` that `document-type` names (`business-letter` a letter, `terms-of-service` terms, `privacy-policy` privacy, the others their own name) and changes nothing else in the file. A file still missing a field its type requires (an invoice without `invoice-number`) gets no `type` and is a plain page, which opens and saves as usual; once the field is filled in, it becomes that type by itself. MDD has no DPA or SLA, so those carry its generic `agreement` and `service-agreement`; a file with one of those and no `type`, or with any other `document-type`, is a page.
 
 ## The blocks
 

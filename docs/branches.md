@@ -4,7 +4,7 @@ type: page
 title: Branches and merges
 description: "One branch at a time, and three-way merges when two edits meet."
 order: 15
-updated: 2026-09-23
+updated: 2026-12-08
 ---
 
 ## One branch at a time
@@ -37,6 +37,9 @@ The content hash the client loaded. The API remembers the text of every version 
 :::
 :::accordion[What does an agent see on conflict?]
 `docs.update` returns `ok: false` with the conflicts, the current document and the proposed text, instead of writing. The agent can re-read and retry; it never overwrites a person.
+:::
+:::accordion[What if a write's answer never arrives?]
+Send it again with the same idempotency key and it is not made twice: the first answer comes back instead. A failure after the change has landed does not undo it either. Adding, replying to or resolving a comment, deleting a document and fixing markdown answer success once the commit is made, even if updating the workspace's lists afterwards fails. A create, an edit, a move or a config change that was saved but could not answer says the change was made and keeps its key, so a retry with that key is answered `conflict` instead of writing it twice. [Retrying a write](https://notdocs.dev/agents#retrying-a-write) has the rules.
 :::
 :::accordion[Does a no-op save create a commit?]
 No. Saves go through the canonical pipeline, so a document that did not change serializes to the same bytes and produces no diff and no commit.
