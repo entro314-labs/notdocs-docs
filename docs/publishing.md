@@ -2,7 +2,7 @@
 id: 01M4WNEPZJVB3XX3SGM4VYPCBV
 type: page
 title: Publishing
-description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain of your own, and the markdown, llms.txt, search and MCP server a site serves to agents."
+description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain and a look of your own, and the markdown, llms.txt, search and MCP server a site serves to agents."
 order: 17
 updated: 2026-12-08
 ---
@@ -98,6 +98,26 @@ Every published page tells search engines and the platforms it is shared on what
 ```
 
 The description stands in for a home page without one and fills the site's `llms.txt`. The image is a path from the repository root or an https URL; 1200×630 suits every platform. The language is a BCP 47 tag; without one it is the project's search language. `signals` are the [Content Signals](https://contentsignals.org) the site's robots.txt states: whether its pages may be indexed for search, read by AI assistants to answer a question, and used to train AI models. Search and AI answers are allowed and training is not unless you change them. Every project of an organization shares one robots.txt on its subdomain and its custom domain, so it states the strictest choice among them, and a project that turns search off also asks for no indexing on each of its pages.
+
+## Its look
+
+A published site wears notdocs' colours and typeface until its `site` block gives it its own. Three keys set the look, on the subdomain and the custom domain alike; the workspace keeps its own:
+
+- `accent`: a colour as `#rrggbb`, which the site uses where it would use notdocs' own. One colour serves the light and the dark theme, so it must reach a contrast of 3:1 on both; one that does not is refused, with the contrast it reaches.
+- `logo`: an image in the repository, as a path from its root, shown before the project's name in the site's header.
+- `font`: the site's typeface, one of `geologica`, `google-sans`, `literata`, `lexend` or `atkinson`. Without one, the site uses the app's own.
+
+```json title="notdocs.config.json"
+{
+  "site": {
+    "accent": "#0f766e",
+    "logo": "assets/logo.svg",
+    "font": "literata"
+  }
+}
+```
+
+An owner sets them in Settings › Published site, with `notdocs config site --accent '#0f766e' --logo assets/logo.svg --font literata`, or through `config.update`. A Free site keeps its "Published with notdocs" line whatever its look.
 
 ## For agents
 
