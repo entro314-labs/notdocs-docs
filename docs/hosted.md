@@ -26,7 +26,7 @@ It becomes a project at `acme.notdocs.dev/<project>`. Or, when the App is instal
 Every save is a commit on the branch you are viewing, made by the GitHub App. Pushes from anywhere else arrive through a webhook and re-index the changed files, so a commit from your editor or from CI shows up in the workspace without anything else to do.
 
 :::note[Who a commit is by]
-notdocs is the committer of every commit it makes; the author is whoever asked for the change, so the repository's own history says who changed what. A person's commits carry their name and email address. A commit an app connected over OAuth makes for a person (Claude, say) is authored by that person, with a `Via: <app>` trailer in its message naming the app. A commit made with a project token is authored by the token's name as `<name>@agent`. notdocs' own writes, such as stamping an `id` on a new file, carry no author of their own.
+notdocs is the committer of every commit it makes; the author is whoever asked for the change, so the repository's own history says who changed what. A person's commits carry their name and email address. A commit an app connected over OAuth makes for a person (Claude, say) is authored by that person, with a `Via: <app>` trailer in its message naming the app. A commit made with a project token is authored by the token's name as `<name>@agent`. A save of a document several people typed into together is authored by the last of them and names the others in `Co-authored-by:` trailers, which GitHub shows on the commit; an agent is never one of them. notdocs' own writes, such as stamping an `id` on a new file, carry no author of their own.
 :::
 
 ## Sharing without an account

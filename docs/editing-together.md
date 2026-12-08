@@ -4,7 +4,7 @@ type: page
 title: Editing together
 description: "A document open in several browsers is one session with everybody's carets; the server writes the file after a pause."
 order: 12
-updated: 2026-10-14
+updated: 2026-12-08
 ---
 
 ## One session per open document
@@ -15,7 +15,7 @@ There is nothing to turn on. Open a document somebody else has open and you are 
 
 ## The file stays the truth
 
-The server holds the session and is the only one writing the file. It writes after a short pause in the typing: 1.5 seconds of quiet, 10 seconds at most while people keep typing, and when the last person leaves. ⌘S writes now. Each write is an ordinary save, so the History, the change feed and an agent reading `changes.since` see one change per pause rather than one per keystroke, and on the hosted service each is a commit like any other.
+The server holds the session and is the only one writing the file. It writes after a short pause in the typing: 1.5 seconds of quiet, 10 seconds at most while people keep typing, and when the last person leaves. ⌘S writes now. Each write is an ordinary save, so the History, the change feed and an agent reading `changes.since` see one change per pause rather than one per keystroke, and on the hosted service each is a commit like any other. A save holding several people's typing is authored by the last person who typed and names everyone else who typed since the previous save as a co-author; an agent's change is a commit of its own, as below. The History names the author alone.
 
 :::note[Why the server writes]
 A browser can close mid-sentence. The server keeps the editor's schema and its markdown serializer (the `@notdocs/editor` package the web editor is built from) and writes what the session holds, so keystrokes are never stranded in a tab. The price is a window of at most 1.5 seconds of typing that a crash of the server process loses.
