@@ -2,7 +2,7 @@
 id: 01M4WNEPZJVB3XX3SGM4VYPCBV
 type: page
 title: Publishing
-description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain and a look of your own, and the markdown, llms.txt, search and MCP server a site serves to agents."
+description: "Share a document by link or publish a site of them: visibility levels, addresses, a domain and a look of your own, API reference pages from an OpenAPI file, and the markdown, llms.txt, search and MCP server a site serves to agents."
 order: 17
 updated: 2026-12-08
 ---
@@ -118,6 +118,22 @@ A published site wears notdocs' colours and typeface until its `site` block give
 ```
 
 An owner sets them in Settings › Published site, with `notdocs config site --accent '#0f766e' --logo assets/logo.svg --font literata`, or through `config.update`. A Free site keeps its "Published with notdocs" line whatever its look.
+
+## API reference pages
+
+An OpenAPI file in the repository can be published as reference pages: an overview of the API (its description, servers, authentication and every operation by tag) and a page per tag with each operation's parameters, request body, responses, fields and examples. Name it under `openapi` in `notdocs.config.json` with the folder its pages go in:
+
+```json title="notdocs.config.json"
+{
+  "openapi": [{ "spec": "api/openapi.yaml", "path": "reference/api" }]
+}
+```
+
+`spec` is the file, from the repository root (YAML or JSON, OpenAPI 3.0 or 3.1); `path` is the folder under the docs root, where the overview is `reference/api` and each tag `reference/api/<tag>`. `title` replaces the file's own, and `visibility` is `public` or `private`; without it the pages take what a document in that folder would. List several files to publish several APIs.
+
+The pages are drawn from the file whenever it changes and nothing is written into the repository, so the file stays the only copy. On the published site they sit in the sidebar under the folder you named and are in the sitemap and `llms.txt`, and each has its markdown at its `.md` address; the site's search covers the documents, not these pages. They have no id of their own to keep secret, so `link` publishes nothing: set `public` on the entry to publish them.
+
+In the workspace they open read-only under API reference in the sidebar; change a page by changing the file. Settings › API reference, `notdocs openapi` and the `openapi_list` MCP tool list each file with its pages and anything wrong with it (a file that cannot be read, a `$ref` that leads nowhere, a page whose address a document already has), and `notdocs openapi` exits 1 when anything is, so CI can fail on it. A file that cannot be read keeps only its own pages off the site. `notdocs openapi reference/api/pets` prints a page as markdown, as `openapi_get` does for an agent; in the API they are `openapi.list` and `openapi.get`. The [API reference](https://notdocs.dev/api-reference) page has the details.
 
 ## For agents
 
